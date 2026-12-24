@@ -1,6 +1,6 @@
 # Oil tanks seen from space
 
-**[➜ Open the live map](https://picardmrs.github.io/prediction-cours-petrole/map/)**
+**[➜ Open the map](https://picardmrs.github.io/prediction-cours-petrole/map/)**
 
 This project guesses how full the oil tanks in Cushing (Oklahoma, USA) are, by looking at their shadows in free satellite images.
 
