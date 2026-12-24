@@ -1,0 +1,17 @@
+last common price 2026-12-22; average spread -6.9%
+1-week change -> spread 1 week(s) later: trial n=147 r=0.25 (-0.21 to 0.49) p=0.4921 | control n=112 r=-0.04 (-0.22 to 0.02) p=0.1064 | without covid r=-0.04, ranks 0.02 / -0.19 | no link
+1-week change -> spread 2 week(s) later: trial n=147 r=0.34 (-0.04 to 0.56) p=0.1084 | control n=111 r=-0.02 (-0.16 to 0.05) p=0.2859 | without covid r=0.07, ranks 0.16 / -0.08 | no link
+1-week change -> spread 4 week(s) later: trial n=147 r=0.13 (-0.14 to 0.33) p=0.4090 | control n=111 r=0.03 (-0.18 to 0.17) p=0.9431 | without covid r=-0.02, ranks -0.01 / 0.04 | no link
+4-week change -> spread 1 week(s) later: trial n=137 r=0.04 (-0.21 to 0.16) p=0.6198 | control n=109 r=-0.06 (-0.19 to -0.01) p=0.0321 | without covid r=-0.10, ranks -0.09 / -0.13 | no link
+4-week change -> spread 2 week(s) later: trial n=137 r=0.08 (-0.07 to 0.18) p=0.2006 | control n=108 r=-0.05 (-0.18 to 0.04) p=0.2339 | without covid r=0.01, ranks 0.10 / -0.12 | no link
+4-week change -> spread 4 week(s) later: trial n=137 r=-0.01 (-0.14 to 0.15) p=0.8753 | control n=108 r=0.03 (-0.20 to 0.17) p=0.9963 | without covid r=-0.05, ranks -0.01 / 0.03 | no link
+
+For comparison: real EIA number known the day before
+Wednesday trial    n=313 r=0.08 (-0.08 to 0.25) p=0.3302
+Wednesday control  n=206 r=-0.10 (-0.22 to 0.03) p=0.1120
+1 week    trial    n=313 r=-0.08 (-0.17 to 0.07) p=0.3613
+1 week    control  n=206 r=-0.06 (-0.25 to 0.07) p=0.3958
+2 weeks   trial    n=313 r=-0.06 (-0.19 to 0.14) p=0.6232
+2 weeks   control  n=205 r=-0.10 (-0.22 to 0.02) p=0.1191
+4 weeks   trial    n=313 r=-0.00 (-0.16 to 0.25) p=0.9175
+4 weeks   control  n=203 r=-0.00 (-0.17 to 0.17) p=0.9943
