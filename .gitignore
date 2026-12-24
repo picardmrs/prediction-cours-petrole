@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+.DS_Store
+.env
+donnees/images/*
+!donnees/images/2026-12-19_S2C_14SQE_20261219_0_L2A.tif

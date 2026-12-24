@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réservoirs de Cushing</title>
+<meta name="claude:search" content="Carte interactive des réservoirs de pétrole de Cushing. Pour chaque image satellite, des traits montrent le bord du réservoir, l'ombre sur le toit et l'ombre au sol, avec le pourcentage de remplissage de chaque réservoir. Un panneau sur le côté donne la date, le remplissage du site, le stock officiel et sa prévision.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1c24);--ink:light-dark(#13242e,#eef5f7);--mu:light-dark(#52656f,#a3b8c2);--ln:light-dark(#d9e2e6,#2a3f4a);--f:light-dark(#eef4f6,#182c36);--pk:light-dark(#c70f70,#ff6bb5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Overpass,system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 340px;overflow:hidden}
+#carte{position:relative;background:#26302f;overflow:hidden}
+#o{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#o:active{cursor:grabbing}
+#o:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--pk);outline-offset:-3px}
+#o path,#o circle,#o line{vector-effect:non-scaling-stroke}
+.b{fill:transparent;stroke:#fff;stroke-width:1.6;cursor:pointer}.s{fill:#ff2f92;fill-opacity:.22;stroke:#ff2f92;stroke-width:2;pointer-events:none}
+.g{fill:#23c4ff;fill-opacity:.12;stroke:#23c4ff;stroke-width:1.5;stroke-dasharray:4 3;pointer-events:none}
+.on .b{stroke:#ffe34d;stroke-width:4}
+#o text{font:800 20px Overpass,system-ui,sans-serif;fill:#0b1a22;stroke:#fff;stroke-width:4;stroke-linejoin:round;paint-order:stroke;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.st .s,.st .g,.st .b{stroke-opacity:0;fill-opacity:0}.st .on .b{stroke-opacity:1}.sp text{display:none}
+.loin text{display:none}.pastille .b{fill:var(--c);fill-opacity:.85}.pastille .s,.pastille .g{display:none}
+#zo{position:absolute;right:14px;top:14px;display:grid;gap:8px}
+button{font:600 16px Overpass,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:10px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer}
+#zo button{font-size:22px;padding:0;box-shadow:0 1px 4px #0005}#zo #tout{font-size:14px}
+#info{position:absolute;left:14px;bottom:14px;background:var(--bg);border-radius:10px;padding:6px 12px;font-size:14px;max-width:calc(100% - 28px)}
+aside{overflow-y:auto;border-left:1px solid var(--ln);padding:20px 20px 28px;display:flex;flex-direction:column;gap:18px}
+h1{font-size:24px;line-height:1.1;font-weight:800;margin:0}h2{font-size:16px;font-weight:600;margin:0}p{margin:0;color:var(--mu);font-size:14px}
+.r{display:flex;gap:8px;align-items:center}.r>#d{flex:1;text-align:center;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--pk)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--f);border-radius:12px;padding:4px}.seg button{border:0;background:none;color:var(--mu)}.seg [aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px #0003}
+.n{font-size:46px;font-weight:800;line-height:1;margin:4px 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-block:1px solid var(--ln);padding-block:14px}.duo b{display:block;font-size:26px;font-weight:800;line-height:1.15}.duo span{font-size:14px;color:var(--mu)}
+label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}label input{width:22px;height:22px;accent-color:var(--pk);margin:0}
+.leg{display:grid;gap:6px;font-size:14px;color:var(--mu)}.leg div{display:flex;gap:10px;align-items:center}.leg i{width:26px;flex:none;border-top:3px solid #ff2f92}.leg .l1{border-color:light-dark(#8b9aa2,#fff)}.leg .l3{border-top:3px dashed #1aa9e0}
+#fiche{background:var(--f);border-radius:12px;padding:14px;display:grid;gap:6px}#fiche .n{font-size:36px}#fiche .r{justify-content:space-between}
+.ch{display:block;width:100%;height:84px}.ch text{fill:var(--mu);font-size:13px}.ch path{fill:none;stroke:var(--ink);stroke-width:1.6}.ch line{stroke:var(--pk);stroke-width:2}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}details ul{margin:0;padding-left:18px;font-size:14px;color:var(--mu)}li{margin-bottom:8px}
+[hidden]{display:none!important}
+@media(max-width:760px){html,body{height:auto}body{display:block;overflow:auto}#carte{height:62vh;height:62svh}aside{border:0;overflow:visible;padding:18px 16px 32px}}
+</style></head><body>
+<main id="carte"><svg id="o" tabindex="0" role="application" aria-label="Carte des réservoirs, à déplacer et à zoomer"><image id="im"></image><g id="t"></g></svg>
+<div id="zo"><button id="plus" aria-label="Zoomer">+</button><button id="moins" aria-label="Dézoomer">−</button><button id="tout">Tout</button></div><div id="info">Chargement de la carte…</div></main>
+<aside>
+<h1>Réservoirs de Cushing</h1>
+<div class="seg"><button id="sat" aria-pressed="true">Satellite</button><button id="net" aria-pressed="false">Photo nette</button></div>
+<div id="dates"><div class="r"><button id="prev" aria-label="Image précédente">‹</button><span id="d"></span><button id="next" aria-label="Image suivante">›</button></div><input type="range" id="r" min="0" aria-label="Date de l'image"></div>
+<section id="fiche" hidden><div class="r"><h2 id="fn"></h2><button id="fx" aria-label="Fermer la fiche">×</button></div><div class="n" id="fp"></div><p id="ft"></p><svg class="ch" id="c0"></svg></section>
+<section><h2>Remplissage de tout le site</h2><div class="n" id="tot"></div><svg class="ch" id="c1"></svg></section>
+<div class="duo"><div><span>Stock officiel</span><b id="so"></b><span id="sd"></span></div><div><span>Prochain chiffre prévu</span><b id="pv"></b><span id="pd"></span></div></div>
+<section><label><input type="checkbox" id="tr" checked>Traits des ombres</label><label><input type="checkbox" id="pc" checked>Pourcentages</label>
+<div class="leg"><div><i class="l1"></i>Bord du réservoir</div><div><i></i>Ombre sur le toit : plus elle est large, plus il est vide</div><div><i class="l3"></i>Ombre au sol</div></div></section>
+<details><summary>Ce que valent ces chiffres</summary><ul>
+<li>Les traits rouges sont le résultat du calcul, pas un dessin à la main. Le satellite voit des carrés de 10 m, donc ils peuvent tomber un peu à côté.</li>
+<li>Pour un réservoir seul, l'écart typique avec la photo nette est d'environ 15 points. Le total du site est plus fiable.</li>
+<li>Le pourcentage du site est trop bas en valeur absolue. Regarde surtout les hausses et les baisses.</li>
+<li>Les réservoirs sans trait ne sont pas mesurés : leur toit est fixe ou ils font moins de 40 m de large.</li>
+<li>Prévision du stock : erreur moyenne de 1,03 million de barils de 2017 à 2023, contre 1,22 en recopiant le dernier chiffre. <span id="ps"></span></li>
+<li>Aucun lien trouvé avec le prix du pétrole : à ne pas utiliser pour acheter ou vendre.</li>
+<li>Sources : Copernicus Sentinel-2, photo aérienne NAIP (USDA), inventaire Robinson et al. (CC BY 4.0), stock de l'EIA.</li></ul></details>
+</aside>
+<script>{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',ts=d=>{const[a,b,c]=d.split('-');return +new Date(a,b-1,c)},
+fd=(d,m='long')=>new Date(ts(d)).toLocaleDateString('fr-FR',{day:'numeric',month:m,year:'numeric'}),nb=(v,k=1)=>v.toLocaleString('fr-FR',{minimumFractionDigits:k,maximumFractionDigits:k}),
+mk=(p,n,a={})=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e},
+A=[255,240,214],B=[255,150,80],C=[120,20,60],mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k)),col=p=>p==null?'#777':`rgb(${p<50?mix(A,B,p/50):mix(B,C,p/50-1)})`;
+const local=()=>new Promise((ok,non)=>{const s=document.createElement('script');s.src='donnees.js';s.onload=()=>ok(window.DONNEES);s.onerror=non;document.head.append(s)});
+(location.protocol=='file:'?local():fetch('donnees.json').then(r=>r.json())).then(([S,...T])=>{
+const W=S.largeur,H=S.hauteur,o=$('o'),im=$('im');let k=S.jours.length-1,net=false,sel=-1,V;
+im.setAttribute('width',W);im.setAttribute('height',H);im.setAttribute('preserveAspectRatio','none');
+const G=T.map((t,i)=>{const g=mk($('t'),'g',{transform:`translate(${t.x} ${t.y})`}),e={g,s:mk(g,'path',{class:'g'}),b:mk(g,'circle',{class:'b',r:t.d/2}),i:mk(g,'path',{class:'s'}),x:mk(g,'text')};e.b.dataset.i=i;return e});
+const prof=(t,j)=>net?t.n:t.p[j],pct=(t,h)=>h==null?null:Math.round(100*Math.max(0,Math.min(1,1-h/t.h)));
+/* Même géométrie que le calcul : l'ombre part à l'opposé du soleil, longueur = profondeur / tan(hauteur du soleil) */
+const traits=()=>{const[el,az]=net?S.photo.soleil:S.soleil[k],c=1/Math.tan(el*Math.PI/180),a=az*Math.PI/180,ux=-Math.sin(a),uy=Math.cos(a),px=-uy,py=ux;
+T.forEach((t,i)=>{const e=G[i],h=prof(t,k),p=pct(t,h),r=t.d/2,L=h==null?0:Math.min(h,t.h)*c,Z=t.h*c,q=(x,y)=>(x*ux+y*px).toFixed(1)+' '+(x*uy+y*py).toFixed(1);
+e.s.setAttribute('d',h==null?'':`M${q(0,r)}L${q(Z,r)}A${r} ${r} 0 0 0 ${q(Z,-r)}L${q(0,-r)}A${r} ${r} 0 0 1 ${q(0,r)}Z`);
+const y=Math.sqrt(Math.max(0,r*r-L*L/4));e.i.setAttribute('d',L<.5?'':L>=2*r?`M${q(r,0)}A${r} ${r} 0 1 0 ${q(-r,0)}A${r} ${r} 0 1 0 ${q(r,0)}Z`:`M${q(L/2,y)}A${r} ${r} 0 ${L>0?1:0} 1 ${q(L/2,-y)}A${r} ${r} 0 0 0 ${q(L/2,y)}Z`);
+e.x.textContent=p==null?'?':p+' %';const f=t.d*.26;e.x.style.fontSize=f+'px';e.x.style.strokeWidth=f*.16;e.x.setAttribute('x',(ux*L/2).toFixed(1));e.x.setAttribute('y',(uy*L/2).toFixed(1));e.g.style.setProperty('--c',col(p));e.g.setAttribute('class',i==sel?'on':'')})};
+const graphe=(id,P,max)=>{const s=$(id),w=s.clientWidth,h=84;if(!w)return;s.replaceChildren();const x0=ts(S.jours[0]),x1=ts(S.jours.at(-1)),X=d=>2+(ts(d)-x0)/(x1-x0)*(w-4),Y=v=>62-v/max*56;
+mk(s,'path',{d:P.filter(p=>p[1]!=null).map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')});for(const a of['2024-02-01','2025-01-01','2026-01-01'])mk(s,'text',{x:X(a),y:80}).textContent=a.slice(0,4);
+const j=net?S.photo.jour:S.jours[k];mk(s,'line',{x1:X(j),x2:X(j),y1:2,y2:64})};
+const fiche=()=>{const t=T[sel];$('fiche').hidden=!t;if(!t)return;const h=prof(t,k),p=pct(t,h);$('fn').textContent='Réservoir '+t.k;$('fp').textContent=p==null?'Pas de mesure':p+' %';
+$('ft').textContent=(h==null?'':`Toit à environ ${Math.round(Math.min(h,t.h))} m sous le bord. `)+`${Math.round(t.d)} m de large, ${Math.round(t.h)} m de haut.`;graphe('c0',S.jours.map((j,i)=>[j,pct(t,t.p[i])]),100)};
+const show=()=>{const j=net?S.photo.jour:S.jours[k],u=net?'photo_nette.jpg':`images/${j}.jpg`;if(im.getAttribute('href')!=u){im.setAttribute('href',u);$('info').textContent='Chargement de l\'image…';$('info').hidden=false}
+$('d').textContent=fd(S.jours[k]);$('r').value=k;$('dates').hidden=net;$('sat').setAttribute('aria-pressed',!net);$('net').setAttribute('aria-pressed',net);
+$('tot').textContent=nb(net?S.photo.total:S.total[k])+' %';traits();graphe('c1',S.jours.map((j,i)=>[j,S.total[i]]),50);fiche()};
+const legende=()=>{$('info').hidden=false;$('info').textContent=net?`Photo aérienne du ${fd(S.photo.jour)}, détail de 1 m`:`Image satellite du ${fd(S.jours[k])}, détail de 10 m`};
+im.addEventListener('load',legende);im.addEventListener('error',()=>{$('info').textContent='Cette image n\'a pas pu être chargée.'});
+/* Vue : V = centre et mètres par pixel */
+const vue=()=>{const w=o.clientWidth,h=o.clientHeight,mx=Math.max(W/w,H/h);V.z=Math.max(.25,Math.min(mx,V.z));const a=w*V.z,b=h*V.z,lim=(c,s,M)=>s>=M?M/2:Math.max(s/2,Math.min(M-s/2,c));V.x=lim(V.x,a,W);V.y=lim(V.y,b,H);
+o.setAttribute('viewBox',`${V.x-a/2} ${V.y-b/2} ${a} ${b}`);$('t').classList.toggle('loin',V.z>2.1);$('t').classList.toggle('pastille',V.z>3.4)};
+const zoom=(f,cx=o.clientWidth/2,cy=o.clientHeight/2)=>{const z=V.z,dx=cx-o.clientWidth/2,dy=cy-o.clientHeight/2,X=V.x+dx*z,Y=V.y+dy*z;V.z=z*f;vue();V.x=X-dx*V.z;V.y=Y-dy*V.z;vue()};
+const P=new Map();let bouge=0,cible;const pos=e=>{const b=o.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+o.onpointerdown=e=>{if(!P.size){bouge=0;cible=e.target.dataset.i}o.setPointerCapture(e.pointerId);P.set(e.pointerId,pos(e))};
+o.onpointermove=e=>{if(!P.has(e.pointerId))return;const a=P.get(e.pointerId),b=pos(e);if(P.size==1){V.x-=(b[0]-a[0])*V.z;V.y-=(b[1]-a[1])*V.z;vue()}else{const q=[...P].find(p=>p[0]!=e.pointerId)[1],D=(p)=>Math.hypot(p[0]-q[0],p[1]-q[1])||1;zoom(D(a)/D(b),q[0],q[1])}
+bouge+=Math.hypot(b[0]-a[0],b[1]-a[1]);P.set(e.pointerId,b)};
+o.onpointerup=o.onpointercancel=e=>{P.delete(e.pointerId);if(e.type=='pointerup'&&!P.size&&bouge<6){sel=cible==null?-1:+cible;traits();fiche()}};
+o.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*(e.ctrlKey?.01:.004)),...pos(e))},{passive:false});
+o.onkeydown=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m){V.x+=m[0]*80*V.z;V.y+=m[1]*80*V.z;vue()}else if(e.key=='+')zoom(.7);else if(e.key=='-')zoom(1.4);else return;e.preventDefault()};
+$('plus').onclick=()=>zoom(.65);$('moins').onclick=()=>zoom(1.55);$('tout').onclick=()=>{V={x:W/2,y:H/2,z:99};vue()};
+const go=n=>{k=Math.max(0,Math.min(S.jours.length-1,n));show()};$('r').max=k;$('r').oninput=e=>go(+e.target.value);$('prev').onclick=()=>go(k-1);$('next').onclick=()=>go(k+1);
+$('sat').onclick=()=>{net=false;show()};$('net').onclick=()=>{net=true;show()};$('fx').onclick=()=>{sel=-1;traits();fiche()};
+$('tr').onchange=e=>$('t').classList.toggle('st',!e.target.checked);$('pc').onchange=e=>$('t').classList.toggle('sp',!e.target.checked);
+const s=S.stock.at(-1),a=S.previsions.at(-1),F=S.previsions.filter(v=>v[3]!=null),E=i=>nb(F.reduce((q,v)=>q+Math.abs(v[3]-v[i]),0)/F.length,2);
+$('so').textContent=nb(s[1])+' M';$('sd').textContent='de barils, le '+fd(s[0],'short');
+if(a&&a[3]==null){$('pv').textContent=nb(a[2])+' M';$('pd').textContent='pour le '+fd(a[0],'short')}else{$('pv').textContent='En attente';$('pd').textContent='d\'une image claire'}
+$('ps').textContent=F.length?`En direct sur ${F.length} semaine${F.length>1?'s':''} : ${E(2)} contre ${E(1)}.`:'Le score en direct commencera avec le prochain chiffre officiel.';
+const c=T.find(t=>t.k=='R267')||T[0];V={x:c.x,y:c.y-150,z:1.5};
+const ro=new ResizeObserver(()=>{vue();graphe('c1',S.jours.map((j,i)=>[j,S.total[i]]),50);fiche()});ro.observe(o);show();vue()
+}).catch(e=>{console.error(e);$('info').textContent='Les données n\'ont pas pu être chargées. Recharge la page.'})
+}</script></body></html>
